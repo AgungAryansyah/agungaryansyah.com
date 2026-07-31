@@ -1,0 +1,6 @@
+agungaryansyah.com, www.agungaryansyah.com {
+	root * /var/www/agungaryansyah.com
+	encode zstd gzip
+	try_files {path} /index.html
+	file_server
+}

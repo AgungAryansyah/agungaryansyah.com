@@ -9,13 +9,13 @@ build:
 
 deploy-prod: build
 	rsync $(RSYNC_FLAGS) build/ $(VPS):$(PROD_DIR)/
-	rsync $(RSYNC_ROOT) nginx/agungaryansyah.com $(VPS):/etc/nginx/sites-enabled/
-	ssh $(VPS) "sudo nginx -t && sudo nginx -s reload"
+	rsync $(RSYNC_ROOT) caddy/agungaryansyah.com.caddy $(VPS):/etc/caddy/sites-enabled/
+	ssh $(VPS) "sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy"
 
 deploy-dev: build
 	rsync $(RSYNC_FLAGS) build/ $(VPS):$(DEV_DIR)/
-	rsync $(RSYNC_ROOT) nginx/dev.agungaryansyah.com $(VPS):/etc/nginx/sites-enabled/
-	ssh $(VPS) "sudo nginx -t && sudo nginx -s reload"
+	rsync $(RSYNC_ROOT) caddy/dev.agungaryansyah.com.caddy $(VPS):/etc/caddy/sites-enabled/
+	ssh $(VPS) "sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy"
 
-nginx-reload:
-	ssh $(VPS) "sudo nginx -t && sudo nginx -s reload"
+caddy-reload:
+	ssh $(VPS) "sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy"
