@@ -5,12 +5,6 @@
 </script>
 
 <div class="stagger-children space-y-6">
-	<script lang="ts">
-		import type { PageData } from './$types';
-
-		let { data }: { data: PageData } = $props();
-	</script>
-
 	{#each data.worksByYear as group (group.year)}
 		<section>
 			<h3 class="mb-2 text-lg font-semibold">{group.year}</h3>
