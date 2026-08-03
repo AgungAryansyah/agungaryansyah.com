@@ -10,9 +10,9 @@
 			rel="stylesheet"
 		/>
 		<script>
-			const theme =
-				localStorage.getItem('theme') ?? 'light');
-			document.documentElement.classList.toggle('dark', theme === 'dark');
+			try {
+				document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+			} catch {}
 		</script>
 		%sveltekit.head%
 	</head>
