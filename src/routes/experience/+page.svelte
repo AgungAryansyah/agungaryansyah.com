@@ -4,15 +4,15 @@
 	let { data }: { data: { experiences: Experience[] } } = $props();
 </script>
 
-<div class="relative stagger-children">
+<div class="stagger-children relative">
 	<div
-		class="absolute left-3 top-0 bottom-0 w-0.5 bg-border md:left-[42%] md:-translate-x-1/2"
+		class="absolute top-0 bottom-0 left-3 w-0.5 bg-border md:left-[42%] md:-translate-x-1/2"
 	></div>
 
-	{#each data.experiences as exp, i}
+	{#each data.experiences as exp (exp.title)}
 		<div class="relative pb-8 last:pb-0">
 			<div
-				class="absolute left-[6px] top-1 h-3 w-3 rounded-full border-2 border-link bg-bg md:left-[42%] md:-translate-x-1/2"
+				class="absolute top-1 left-[6px] h-3 w-3 rounded-full border-2 border-link bg-bg md:left-[42%] md:-translate-x-1/2"
 			></div>
 
 			<div class="pl-8 md:grid md:grid-cols-[0.85fr_auto_1.15fr] md:gap-6 md:pl-0">
@@ -34,7 +34,7 @@
 					</p>
 
 					{#if exp.images}
-						{#if exp.layout === 'side-stack'}
+						{#if exp.layout === 'side-stack' && exp.images.length === 3}
 							<div class="mt-3 grid w-fit grid-cols-[auto_auto] grid-rows-[auto_auto] gap-2">
 								<img
 									src={exp.images[0].src}
@@ -57,7 +57,7 @@
 							</div>
 						{:else}
 							<div class="mt-3 flex flex-wrap gap-2">
-								{#each exp.images as img}
+								{#each exp.images as img (img.src)}
 									<img
 										src={img.src}
 										alt={img.alt}
@@ -71,12 +71,12 @@
 
 					{#if exp.links}
 						<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-							{#each exp.links as link}
+							{#each exp.links as link (link.url)}
 								<a
 									href={link.url}
 									target="_blank"
 									rel="noopener noreferrer"
-									class="text-sm text-link font-semibold underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
+									class="text-sm font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 								>
 									{link.text}
 								</a>
