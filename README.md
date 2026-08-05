@@ -1,38 +1,33 @@
-# sv
+# Personal Website
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Static personal website built with SvelteKit, Tailwind CSS, and mdsvex.
 
-## Creating a project
+## Development
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project in the current directory
-npx sv create
-
-# create a new project in my-app
-npx sv create my-app
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Install dependencies and start the development server:
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev
 ```
 
-## Building
-
-To create a production version of your app:
+## Validation
 
 ```sh
-npm run build
+bun run lint
+bun run check
+bun run test
+bun run build
+bun audit
 ```
 
-You can preview the production build with `npm run preview`.
+The production build is written to `build/` as prerendered HTML.
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Deployment
+
+Copy `.env.example` to `.env` and configure the VPS connection and destination directories. The Make targets build the site, synchronize it with rsync, install the matching Caddy site definition, validate Caddy, and reload it.
+
+```sh
+make deploy-dev
+make deploy-prod
+```
