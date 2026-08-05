@@ -4,6 +4,16 @@
 	let { data }: { data: { experiences: Experience[] } } = $props();
 </script>
 
+<svelte:head>
+	<title>Experience | Agung Aryansyah</title>
+	<meta
+		name="description"
+		content="Professional, internship, teaching, and software development experience of Agung Aryansyah."
+	/>
+</svelte:head>
+
+<h1 class="sr-only">Experience</h1>
+
 <div class="stagger-children relative">
 	<div
 		class="absolute top-0 bottom-0 left-3 w-0.5 bg-border md:left-[42%] md:-translate-x-1/2"
@@ -18,9 +28,9 @@
 			<div class="pl-8 md:grid md:grid-cols-[0.85fr_auto_1.15fr] md:gap-6 md:pl-0">
 				<div class="md:text-right">
 					<span class="text-sm text-muted">{exp.period}</span>
-					<h3 class="text-lg font-semibold text-heading">
+					<h2 class="text-lg font-semibold text-heading">
 						{exp.title}
-					</h3>
+					</h2>
 					{#if exp.organization}
 						<p class="text-sm text-body">{exp.organization}</p>
 					{/if}

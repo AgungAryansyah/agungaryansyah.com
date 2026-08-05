@@ -4,10 +4,19 @@
 	let { data }: { data: PageData } = $props();
 </script>
 
+<svelte:head>
+	<title>Writings | Agung Aryansyah</title>
+	<meta
+		name="description"
+		content="Writing by Agung Aryansyah about software engineering, teaching, and machine learning."
+	/>
+</svelte:head>
+
 <div class="stagger-children space-y-6">
+	<h1 class="sr-only">Writings</h1>
 	{#each data.worksByYear as group (group.year)}
 		<section>
-			<h3 class="mb-2 text-lg font-semibold">{group.year}</h3>
+			<h2 class="mb-2 text-lg font-semibold">{group.year}</h2>
 			<div class="space-y-3">
 				{#each group.works as work (work.slug)}
 					<div class="flex">

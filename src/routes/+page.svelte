@@ -2,7 +2,16 @@
 	import agung2 from '$lib/assets/agung2.webp';
 </script>
 
+<svelte:head>
+	<title>Agung Aryansyah</title>
+	<meta
+		name="description"
+		content="Computer Science student focused on backend development, machine learning, and open source software."
+	/>
+</svelte:head>
+
 <div class="stagger-children leading-relaxed text-body">
+	<h1 class="sr-only">Agung Aryansyah</h1>
 	<img
 		src={agung2}
 		alt="Agung"
