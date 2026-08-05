@@ -18,16 +18,22 @@
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <div class="min-h-screen bg-bg px-4 py-12">
-	<div class="mx-auto max-w-3xl space-y-8 fade-stagger">
+	<div class="fade-stagger mx-auto max-w-3xl space-y-8">
 		<!-- Logo/Name  -->
 		<div class="flex justify-between">
-			<h1 class="text-4xl font-bold text-heading">Agung.</h1>
-			<button onclick={toggleTheme} class="text-xl text-heading">
+			<a href="/" class="text-4xl font-bold text-heading" aria-label="Agung home">Agung.</a>
+			<button
+				type="button"
+				onclick={toggleTheme}
+				class="text-xl text-heading"
+				aria-label={$theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+			>
 				<!-- dark icon -->
 				<svg
 					class="block h-6 w-6 dark:hidden"
 					fill="currentColor"
 					viewBox="0 0 35 35"
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 				>
 					<path
@@ -39,6 +45,7 @@
 					class="hidden h-6 w-6 dark:block"
 					fill="currentColor"
 					viewBox="-5.5 0 32 32"
+					aria-hidden="true"
 					xmlns="http://www.w3.org/2000/svg"
 				>
 					<path
@@ -49,7 +56,7 @@
 		</div>
 
 		<!-- Navigation  -->
-		<nav class="justify-left flex gap-6 font-semibold text-link border-b border-border pb-2">
+		<nav class="justify-left flex gap-6 border-b border-border pb-2 font-semibold text-link">
 			<a
 				href="/"
 				class="hover:underline"
@@ -59,15 +66,20 @@
 			<a
 				href="/experience"
 				class="hover:underline"
-				class:underline={$page.url.pathname === '/experience'}>experience</a
+				class:underline={$page.url.pathname === '/experience'}
+				aria-current={$page.url.pathname === '/experience' ? 'page' : undefined}>experience</a
 			>
 			<a
 				href="/writings"
 				class="hover:underline"
-				class:underline={$page.url.pathname.startsWith('/writings')}>writings</a
+				class:underline={$page.url.pathname.startsWith('/writings')}
+				aria-current={$page.url.pathname.startsWith('/writings') ? 'page' : undefined}>writings</a
 			>
-			<a href="/connect" class="hover:underline" class:underline={$page.url.pathname === '/connect'}
-				>connect</a
+			<a
+				href="/connect"
+				class="hover:underline"
+				class:underline={$page.url.pathname === '/connect'}
+				aria-current={$page.url.pathname === '/connect' ? 'page' : undefined}>connect</a
 			>
 		</nav>
 
