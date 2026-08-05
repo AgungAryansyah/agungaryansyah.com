@@ -9,3 +9,11 @@
 <picture class={className}>
 	<img {src} {alt} {width} {height} loading="lazy" decoding="async" {...$$restProps} />
 </picture>
+
+<style>
+	img {
+		width: auto;
+		height: auto;
+		max-width: 100%;
+	}
+</style>
