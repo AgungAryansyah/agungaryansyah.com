@@ -8,10 +8,16 @@ description: Led development of a real-time Facial Emotion Recognition (FER) sys
 images:
   - src: aitf-1
     alt: AI/ML internship at Komdigi
+    width: 960
+    height: 723
   - src: aitf-2
     alt: AI/ML internship at Komdigi
+    width: 1280
+    height: 960
   - src: aitf-3
     alt: AI/ML internship at Komdigi
+    width: 4000
+    height: 6000
 links:
   - text: github org
     url: https://github.com/aitf-sr1

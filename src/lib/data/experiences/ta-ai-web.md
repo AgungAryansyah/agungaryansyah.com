@@ -7,4 +7,6 @@ description: Served as Teaching Assistant for Advanced Artificial Intelligence a
 images:
   - src: ta-3
     alt: Teaching AI and Web Dev class
+    width: 1200
+    height: 908
 ---

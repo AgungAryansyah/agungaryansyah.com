@@ -3,7 +3,13 @@
 </script>
 
 <div class="stagger-children leading-relaxed text-body">
-	<img src={agung2} alt="Agung" class="float-left mr-4 h-32 w-32 rounded-lg" />
+	<img
+		src={agung2}
+		alt="Agung"
+		width="3376"
+		height="3376"
+		class="float-left mr-4 h-32 w-32 rounded-lg"
+	/>
 
 	<p class="mb-4">
 		I am a Computer Science student at

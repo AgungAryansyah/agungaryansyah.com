@@ -19,9 +19,9 @@ interface RawMetadata {
 	period: string;
 	sortDate: string;
 	description: string;
-	images?: { src: string; alt: string }[];
+	images?: { src: string; alt: string; width: number; height: number }[];
 	links?: { text: string; url: string }[];
-	layout?: string;
+	layout?: 'side-stack';
 }
 
 const modules = import.meta.glob<{ metadata: RawMetadata }>('../../lib/data/experiences/*.md', {
@@ -33,7 +33,9 @@ const experiences: Experience[] = Object.values(modules)
 		...m.metadata,
 		images: m.metadata.images?.map((img) => ({
 			src: imageMap[img.src] ?? img.src,
-			alt: img.alt
+			alt: img.alt,
+			width: img.width,
+			height: img.height
 		}))
 	}))
 	.sort((a, b) => b.sortDate.localeCompare(a.sortDate));

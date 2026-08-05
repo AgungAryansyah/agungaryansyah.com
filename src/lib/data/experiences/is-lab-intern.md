@@ -7,6 +7,8 @@ description: Built a spam detection system using DistilBERT transformer model, f
 images:
   - src: is-4
     alt: Final Presentation
+    width: 3024
+    height: 4032
 links:
   - text: project repo
     url: https://github.com/AgungAryansyah/project-intern-kc
