@@ -1,6 +1,14 @@
 dev.agungaryansyah.com {
 	root * /var/www/dev.agungaryansyah.com
 	encode zstd gzip
-	try_files {path} /index.html
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	try_files {path} {path}.html {path}/index.html
 	file_server
 }
