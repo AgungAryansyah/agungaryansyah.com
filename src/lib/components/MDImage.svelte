@@ -5,6 +5,5 @@
 </script>
 
 <picture class={className}>
-	<!-- You can add <source> elements for webp/avif here if you generate them -->
-	<img {src} {alt} loading="lazy" decoding="async" {...$$restProps} style="display:block;" />
+	<img {src} {alt} loading="lazy" decoding="async" {...$$restProps} />
 </picture>
