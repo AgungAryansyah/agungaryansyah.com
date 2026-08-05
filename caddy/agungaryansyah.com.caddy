@@ -1,7 +1,6 @@
 agungaryansyah.com, www.agungaryansyah.com {
 	root * /var/www/agungaryansyah.com
 	encode zstd gzip
-	redir /writings/intern-at-a-labolatory /writings/intern-at-a-laboratory 308
 	header {
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options "nosniff"
