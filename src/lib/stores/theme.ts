@@ -20,6 +20,8 @@ theme.subscribe((value) => {
 		document.documentElement.classList.toggle('dark', value === 'dark');
 		try {
 			localStorage.setItem('theme', value);
-		} catch {}
+		} catch {
+			return;
+		}
 	}
 });
