@@ -1,5 +1,5 @@
 ---
-title: Intern at a Laboratory
+title: Building NLP Systems During an Intelligent Systems Lab Internship
 date: 2025-09-01
 displayDate: Sep-Oct
 description: Building DistilBERT and BioBERT projects during an Intelligent Systems Laboratory internship.
@@ -7,6 +7,8 @@ description: Building DistilBERT and BioBERT projects during an Intelligent Syst
 
 <script>
   import MDImage from '$lib/components/MDImage.svelte';
+  import Seo from '$lib/components/Seo.svelte';
+  import { blogPostingSchema } from '$lib/site';
   import is1 from '$lib/assets/is-1.webp';
   import is2 from '$lib/assets/is-2.webp';
   import is3 from '$lib/assets/is-3.webp';
@@ -14,10 +16,19 @@ description: Building DistilBERT and BioBERT projects during an Intelligent Syst
 
 # {title}
 
-<svelte:head>
-  <title>{title} | Agung Aryansyah</title>
-  <meta name="description" content={description} />
-</svelte:head>
+<Seo
+  title={`${title} | Agung Aryansyah`}
+  {description}
+  path="/writings/intern-at-a-laboratory"
+  type="article"
+  publishedTime={date}
+  structuredData={blogPostingSchema({
+    title,
+    description,
+    path: '/writings/intern-at-a-laboratory',
+    datePublished: date
+  })}
+/>
 
 In September–October 2025 I joined the [Intelligent Systems Laboratory](https://www.instagram.com/is.lab.filkom/) for a two‑month probationary internship as part of their recruitment process. During this period I worked on individual assignments and developed a final research project that leveraged deep learning.
 

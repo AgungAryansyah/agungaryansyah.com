@@ -1,5 +1,5 @@
 ---
-title: Algorithms & Data Structures Teaching Assistant
+title: Teaching Algorithms & Data Structures at Universitas Brawijaya
 date: 2025-09-01
 displayDate: Sep-Dec
 description: Reflections on teaching Algorithms and Data Structures as a teaching assistant at Universitas Brawijaya.
@@ -7,16 +7,27 @@ description: Reflections on teaching Algorithms and Data Structures as a teachin
 
 <script>
   import MDImage from '$lib/components/MDImage.svelte';
+  import Seo from '$lib/components/Seo.svelte';
+  import { blogPostingSchema } from '$lib/site';
   import ta1 from '$lib/assets/ta-1.webp';
   import ta2 from '$lib/assets/ta-2.webp';
 </script>
 
 # {title}
 
-<svelte:head>
-  <title>{title} | Agung Aryansyah</title>
-  <meta name="description" content={description} />
-</svelte:head>
+<Seo
+  title={`${title} | Agung Aryansyah`}
+  {description}
+  path="/writings/algorithm-and-data-structures-teaching-assistant"
+  type="article"
+  publishedTime={date}
+  structuredData={blogPostingSchema({
+    title,
+    description,
+    path: '/writings/algorithm-and-data-structures-teaching-assistant',
+    datePublished: date
+  })}
+/>
 
 <MDImage src={ta1} alt="Teaching Assistant" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>
 
