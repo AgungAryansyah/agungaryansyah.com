@@ -51,6 +51,6 @@
 		<meta property="article:published_time" content={publishedTime} />
 	{/if}
 	{#if schemaJson}
-		<script type="application/ld+json">{schemaJson}</script>
+		<script type="application/ld+json">{@html schemaJson}</script>
 	{/if}
 </svelte:head>
