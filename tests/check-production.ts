@@ -27,7 +27,11 @@ async function response(path: string, redirect: RequestRedirect = 'follow') {
 async function assertRedirect(source: string, destination: string) {
 	const result = await fetch(source, { redirect: 'manual' });
 	assert.equal(result.status, 308, `Expected permanent redirect from ${source}`);
-	assert.equal(result.headers.get('location'), destination, `Incorrect redirect destination for ${source}`);
+	assert.equal(
+		result.headers.get('location'),
+		destination,
+		`Incorrect redirect destination for ${source}`
+	);
 }
 
 assert.equal(origin.protocol, 'https:', 'SITE_URL must use HTTPS');
@@ -40,15 +44,26 @@ for (const [path, title] of expectedPages) {
 	const html = await result.text();
 
 	assert.equal(result.status, 200, `Expected ${path} to return 200`);
-	assert.match(result.headers.get('content-type') ?? '', /^text\/html/, `Incorrect content type for ${path}`);
+	assert.match(
+		result.headers.get('content-type') ?? '',
+		/^text\/html/,
+		`Incorrect content type for ${path}`
+	);
 	assert(html.includes(`<title>${title}</title>`), `Incorrect content at ${path}`);
-	assert(html.includes(`<link rel="canonical" href="${url(path)}"`), `Incorrect canonical at ${path}`);
+	assert(
+		html.includes(`<link rel="canonical" href="${url(path)}"`),
+		`Incorrect canonical at ${path}`
+	);
 }
 
 const sitemapResponse = await response('/sitemap.xml');
 const sitemap = await sitemapResponse.text();
 assert.equal(sitemapResponse.status, 200, 'Sitemap did not return 200');
-assert.match(sitemapResponse.headers.get('content-type') ?? '', /^application\/xml/, 'Incorrect sitemap content type');
+assert.match(
+	sitemapResponse.headers.get('content-type') ?? '',
+	/^application\/xml/,
+	'Incorrect sitemap content type'
+);
 
 for (const [path] of expectedPages) {
 	assert(sitemap.includes(`<loc>${url(path)}</loc>`), `Sitemap is missing ${path}`);

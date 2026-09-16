@@ -61,10 +61,12 @@ function count(html: string, pattern: RegExp) {
 }
 
 function schemas(html: string) {
-	return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(([, value]) => {
-		const parsed = JSON.parse(value);
-		return Array.isArray(parsed) ? parsed : [parsed];
-	});
+	return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].flatMap(
+		([, value]) => {
+			const parsed = JSON.parse(value);
+			return Array.isArray(parsed) ? parsed : [parsed];
+		}
+	);
 }
 
 for (const page of pages) {
@@ -78,29 +80,54 @@ for (const page of pages) {
 	assert.equal(count(html, /<link rel="canonical"/g), 1, `Expected one canonical in ${file}`);
 	assert(html.includes(`href="${page.canonical}"`), `Incorrect canonical in ${file}`);
 	assert(html.includes(`property="og:type" content="${page.type}"`), `Missing OG type in ${file}`);
-	assert(html.includes(`property="og:url" content="${page.canonical}"`), `Incorrect OG URL in ${file}`);
-	assert(html.includes('name="twitter:card" content="summary_large_image"'), `Missing Twitter card in ${file}`);
-	assert(html.includes('name="robots" content="index,follow,max-image-preview:large"'), `Missing robots metadata in ${file}`);
+	assert(
+		html.includes(`property="og:url" content="${page.canonical}"`),
+		`Incorrect OG URL in ${file}`
+	);
+	assert(
+		html.includes('name="twitter:card" content="summary_large_image"'),
+		`Missing Twitter card in ${file}`
+	);
+	assert(
+		html.includes('name="robots" content="index,follow,max-image-preview:large"'),
+		`Missing robots metadata in ${file}`
+	);
 	assert(html.includes('http-equiv="content-security-policy"'), `Missing CSP in ${file}`);
 	assert(!html.includes('import type'), `TypeScript leaked into ${file}`);
 
 	if (page.publishedTime) {
 		assert(
-			new RegExp(`property="article:published_time" content="${page.publishedTime}[^\"]*"`).test(html),
+			new RegExp(`property="article:published_time" content="${page.publishedTime}[^"]*"`).test(
+				html
+			),
 			`Missing publication time in ${file}`
 		);
 	}
 
 	for (const schemaType of page.schemaTypes ?? []) {
-		assert(schemas(html).some((schema) => schema['@type'] === schemaType), `Missing ${schemaType} schema in ${file}`);
+		assert(
+			schemas(html).some((schema) => schema['@type'] === schemaType),
+			`Missing ${schemaType} schema in ${file}`
+		);
 	}
 
 	if (page.type === 'article') {
 		assert(page.publishedTime, `Missing expected publication time for ${file}`);
 		const articleSchema = schemas(html).find((schema) => schema['@type'] === 'BlogPosting');
-		assert.equal(articleSchema?.mainEntityOfPage, page.canonical, `Incorrect article URL in ${file}`);
-		assert.equal(articleSchema?.author?.['@id'], `${origin}/#person`, `Incorrect article author in ${file}`);
-		assert(String(articleSchema?.datePublished).startsWith(page.publishedTime), `Incorrect article date in ${file}`);
+		assert.equal(
+			articleSchema?.mainEntityOfPage,
+			page.canonical,
+			`Incorrect article URL in ${file}`
+		);
+		assert.equal(
+			articleSchema?.author?.['@id'],
+			`${origin}/#person`,
+			`Incorrect article author in ${file}`
+		);
+		assert(
+			String(articleSchema?.datePublished).startsWith(page.publishedTime),
+			`Incorrect article date in ${file}`
+		);
 	}
 }
 
@@ -108,12 +135,22 @@ const sitemap = readFileSync('build/sitemap.xml', 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
 const canonicalUrls = pages.map((page) => page.canonical);
 
-assert(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), 'Missing sitemap XML declaration');
-assert.deepEqual(new Set(sitemapUrls), new Set(canonicalUrls), 'Sitemap URLs do not match canonical URLs');
+assert(
+	sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'),
+	'Missing sitemap XML declaration'
+);
+assert.deepEqual(
+	new Set(sitemapUrls),
+	new Set(canonicalUrls),
+	'Sitemap URLs do not match canonical URLs'
+);
 assert.equal(sitemapUrls.length, canonicalUrls.length, 'Sitemap contains duplicate URLs');
 
 const robots = readFileSync('build/robots.txt', 'utf8');
-assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt does not declare the sitemap');
+assert(
+	robots.includes(`Sitemap: ${origin}/sitemap.xml`),
+	'robots.txt does not declare the sitemap'
+);
 
 const notFound = readFileSync('build/404.html', 'utf8');
 assert(notFound.includes('name="robots" content="noindex"'), '404 page can be indexed');

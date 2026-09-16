@@ -3,10 +3,10 @@ export async function load() {
 
 	type Work = {
 		slug: string;
-	title: string;
-	date?: string;
-	displayDate?: string;
-	description: string;
+		title: string;
+		date?: string;
+		displayDate?: string;
+		description: string;
 	};
 
 	const works: Work[] = Object.entries(workFiles).map(([path, file]) => {

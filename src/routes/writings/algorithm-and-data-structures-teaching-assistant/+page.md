@@ -16,17 +16,17 @@ description: Reflections on teaching Algorithms and Data Structures as a teachin
 # {title}
 
 <Seo
-  title={`${title} | Agung Aryansyah`}
-  {description}
-  path="/writings/algorithm-and-data-structures-teaching-assistant"
-  type="article"
-  publishedTime={date}
-  structuredData={blogPostingSchema({
-    title,
-    description,
-    path: '/writings/algorithm-and-data-structures-teaching-assistant',
-    datePublished: date
-  })}
+title={`${title} | Agung Aryansyah`}
+{description}
+path="/writings/algorithm-and-data-structures-teaching-assistant"
+type="article"
+publishedTime={date}
+structuredData={blogPostingSchema({
+title,
+description,
+path: '/writings/algorithm-and-data-structures-teaching-assistant',
+datePublished: date
+})}
 />
 
 <MDImage src={ta1} alt="Agung Aryansyah teaching an Algorithms and Data Structures class" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>

@@ -41,7 +41,12 @@ export function personSchema() {
 			name: 'Universitas Brawijaya'
 		},
 		sameAs: site.sameAs,
-		knowsAbout: ['Backend Engineering', 'Artificial Intelligence', 'Machine Learning', 'Software Development']
+		knowsAbout: [
+			'Backend Engineering',
+			'Artificial Intelligence',
+			'Machine Learning',
+			'Software Development'
+		]
 	};
 }
 

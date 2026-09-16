@@ -17,17 +17,17 @@ description: Building DistilBERT and BioBERT projects during an Intelligent Syst
 # {title}
 
 <Seo
-  title={`${title} | Agung Aryansyah`}
-  {description}
-  path="/writings/intern-at-a-laboratory"
-  type="article"
-  publishedTime={date}
-  structuredData={blogPostingSchema({
-    title,
-    description,
-    path: '/writings/intern-at-a-laboratory',
-    datePublished: date
-  })}
+title={`${title} | Agung Aryansyah`}
+{description}
+path="/writings/intern-at-a-laboratory"
+type="article"
+publishedTime={date}
+structuredData={blogPostingSchema({
+title,
+description,
+path: '/writings/intern-at-a-laboratory',
+datePublished: date
+})}
 />
 
 In September–October 2025 I joined the [Intelligent Systems Laboratory](https://www.instagram.com/is.lab.filkom/) for a two‑month probationary internship as part of their recruitment process. During this period I worked on individual assignments and developed a final research project that leveraged deep learning.
