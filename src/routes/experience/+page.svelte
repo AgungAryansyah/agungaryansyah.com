@@ -51,6 +51,7 @@
 									width={exp.images[0].width}
 									height={exp.images[0].height}
 									loading="lazy"
+									decoding="async"
 									class="col-start-1 row-start-1 h-32 w-auto rounded-lg object-contain"
 								/>
 								<img
@@ -59,6 +60,7 @@
 									width={exp.images[1].width}
 									height={exp.images[1].height}
 									loading="lazy"
+									decoding="async"
 									class="col-start-1 row-start-2 h-32 w-auto rounded-lg object-contain"
 								/>
 								<img
@@ -67,6 +69,7 @@
 									width={exp.images[2].width}
 									height={exp.images[2].height}
 									loading="lazy"
+									decoding="async"
 									class="col-start-2 row-span-2 h-64 w-auto rounded-lg object-contain"
 								/>
 							</div>
@@ -79,6 +82,7 @@
 										width={img.width}
 										height={img.height}
 										loading="lazy"
+										decoding="async"
 										class="h-32 w-auto rounded-lg object-cover"
 									/>
 								{/each}
