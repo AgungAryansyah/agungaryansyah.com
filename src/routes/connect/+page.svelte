@@ -1,7 +1,12 @@
-<svelte:head>
-	<title>Connect | Agung Aryansyah</title>
-	<meta name="description" content="Contact Agung Aryansyah by email, GitHub, or LinkedIn." />
-</svelte:head>
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+</script>
+
+<Seo
+	title="Connect | Agung Aryansyah"
+	description="Contact Agung Aryansyah for backend engineering, AI/ML, research, or collaboration through email, GitHub, or LinkedIn."
+	path="/connect"
+/>
 
 <div class="stagger-children space-y-4 leading-relaxed">
 	<h1 class="sr-only">Connect</h1>

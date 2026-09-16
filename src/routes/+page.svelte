@@ -1,14 +1,13 @@
 <script lang="ts">
 	import agung2 from '$lib/assets/agung2.webp';
+	import Seo from '$lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>Agung Aryansyah</title>
-	<meta
-		name="description"
-		content="Computer Science student focused on backend development, machine learning, and open source software."
-	/>
-</svelte:head>
+<Seo
+	title="Agung Aryansyah | Backend & AI Engineer"
+	description="Personal website of Agung Aryansyah, a Computer Science student from Indonesia focused on backend engineering, artificial intelligence, and open-source software."
+	path="/"
+/>
 
 <div class="stagger-children leading-relaxed text-body">
 	<h1 class="sr-only">Agung Aryansyah</h1>

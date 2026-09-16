@@ -1,16 +1,15 @@
 <script lang="ts">
 	import type { Experience } from '$lib/data/experiences/types';
+	import Seo from '$lib/components/Seo.svelte';
 
 	let { data }: { data: { experiences: Experience[] } } = $props();
 </script>
 
-<svelte:head>
-	<title>Experience | Agung Aryansyah</title>
-	<meta
-		name="description"
-		content="Professional, internship, teaching, and software development experience of Agung Aryansyah."
-	/>
-</svelte:head>
+<Seo
+	title="Experience | Agung Aryansyah"
+	description="AI/ML engineering, backend development, teaching, and research experience of Agung Aryansyah at Universitas Brawijaya and Komdigi."
+	path="/experience"
+/>
 
 <h1 class="sr-only">Experience</h1>
 

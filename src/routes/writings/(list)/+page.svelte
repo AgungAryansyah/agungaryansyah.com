@@ -1,16 +1,15 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 </script>
 
-<svelte:head>
-	<title>Writings | Agung Aryansyah</title>
-	<meta
-		name="description"
-		content="Writing by Agung Aryansyah about software engineering, teaching, and machine learning."
-	/>
-</svelte:head>
+<Seo
+	title="Writings | Agung Aryansyah"
+	description="Writing by Agung Aryansyah about backend engineering, machine learning, teaching, and practical software development."
+	path="/writings"
+/>
 
 <div class="stagger-children space-y-6">
 	<h1 class="sr-only">Writings</h1>
