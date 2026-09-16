@@ -91,8 +91,8 @@
 							{#each exp.links as link (link.url)}
 								<a
 									href={link.url}
-									target="_blank"
-									rel="noopener noreferrer"
+									target={link.url.startsWith('/') ? undefined : '_blank'}
+									rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
 									class="text-sm font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 								>
 									{link.text}
