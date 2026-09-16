@@ -41,18 +41,18 @@
 			class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 			>intelligent systems</a
 		>
-		through lab internships. Most recently, I was an
+		through lab internships. I also completed an
 		<a
 			href="/experience"
 			class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 			>AI/ML Engineer Intern at Komdigi</a
-		>, building a real-time facial emotion recognition system with deep learning. I've also served
-		two semesters as a
+		>, building a real-time facial emotion recognition system with deep learning. I currently serve as a
 		<a
 			href="/experience"
 			class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
-			>Teaching Assistant</a
-		> for algorithms, AI, and web development courses.
+		>Teaching Assistant</a
+		> for Artificial Neural Network and Data Mining courses, alongside earlier teaching work in algorithms,
+		AI, and web development.
 	</p>
 
 	<p class="">
