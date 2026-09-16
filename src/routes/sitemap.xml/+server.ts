@@ -11,7 +11,7 @@ type ArticleModule = {
 const articles = import.meta.glob<ArticleModule>('../writings/*/+page.md', { eager: true });
 
 function escapeXml(value: string) {
-	return value.replace(/[<>&'\"]/g, (character) => {
+	return value.replace(/[<>&'"]/g, (character) => {
 		return {
 			'<': '&lt;',
 			'>': '&gt;',
