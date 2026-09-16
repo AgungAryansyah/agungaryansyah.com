@@ -1,12 +1,14 @@
 <script lang="ts">
 	import agung2 from '$lib/assets/agung2.webp';
 	import Seo from '$lib/components/Seo.svelte';
+	import { personSchema, websiteSchema } from '$lib/site';
 </script>
 
 <Seo
 	title="Agung Aryansyah | Backend & AI Engineer"
 	description="Personal website of Agung Aryansyah, a Computer Science student from Indonesia focused on backend engineering, artificial intelligence, and open-source software."
 	path="/"
+	structuredData={[websiteSchema(), personSchema()]}
 />
 
 <div class="stagger-children leading-relaxed text-body">
