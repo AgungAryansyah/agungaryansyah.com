@@ -1,4 +1,4 @@
-const siteUrl = 'https://agungaryansyah.com';
+import { site } from '$lib/site';
 
 const staticPaths = ['/', '/experience', '/writings', '/connect'];
 
@@ -23,7 +23,7 @@ function escapeXml(value: string) {
 }
 
 function urlEntry(path: string, lastmod?: string) {
-	return `\n  <url>\n    <loc>${escapeXml(`${siteUrl}${path}`)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`;
+	return `\n  <url>\n    <loc>${escapeXml(`${site.url}${path}`)}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`;
 }
 
 export const prerender = true;
