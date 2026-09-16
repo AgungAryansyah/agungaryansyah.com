@@ -15,7 +15,7 @@
 	<h1 class="sr-only">Agung Aryansyah</h1>
 	<img
 		src={agung2}
-		alt="Agung"
+		alt="Portrait of Agung Aryansyah"
 		width="3376"
 		height="3376"
 		class="float-left mr-4 h-32 w-32 rounded-lg"

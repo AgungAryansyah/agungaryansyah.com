@@ -68,13 +68,13 @@ The architecture worked in two streams:
 
 These two streams were concatenated and passed through a final fully connected layer with Dropout to prevent overfitting. This ended in a Softmax output that classified the article into one of six quality tiers.
 
-<MDImage src={is2} alt="Model Architecture" width={402} height={909} class="max-w-80 rounded-lg mx-auto"/>
+<MDImage src={is2} alt="Multi-input BioBERT article-quality model architecture" width={402} height={909} class="max-w-80 rounded-lg mx-auto"/>
 
 ## Results
 
 The implementation process was rigorous. We had to handle severe class imbalance because there are far more "Stub" articles than "Featured Articles." We addressed this using contextual augmentation and back-translation. Development experiments reached 83.29% training accuracy and 0.87 ROC-AUC before final held-out evaluation.
 
-<MDImage src={is3} alt="Results" width={584} height={321} class="max-h-64 rounded-lg mx-auto"/>
+<MDImage src={is3} alt="Evaluation results for the BioBERT article-quality classifier" width={584} height={321} class="max-h-64 rounded-lg mx-auto"/>
 
 Despite these efforts, the results were mixed. The final model achieved an overall accuracy of 61% on the test set, with a weighted average F1-score of 0.62. While it performed reasonably well on the more common, lower-quality classes like "Stub" (F1-score of 0.75) and "Start" (F1-score of 0.67), it struggled significantly with the high-quality, minority classes. For instance, the "FA" (Featured Article) and "GA" (Good Article) classes had very low F1-scores of 0.04 each, reflecting the difficulty of correctly identifying these rare, high-standard articles. The project demonstrated the potential of deep learning for this task, but also highlighted the significant challenge of building a truly robust automated grading system for complex content.
 

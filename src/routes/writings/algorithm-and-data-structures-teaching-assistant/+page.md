@@ -29,7 +29,7 @@ description: Reflections on teaching Algorithms and Data Structures as a teachin
   })}
 />
 
-<MDImage src={ta1} alt="Teaching Assistant" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>
+<MDImage src={ta1} alt="Agung Aryansyah teaching an Algorithms and Data Structures class" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>
 
 After a failed attempt at being a TA (Teaching Assistant) when I was in my third semester of university, I finally managed to become a TA at my faculty. Since the beginning of university, I have always wanted to be a TA. My reasons included getting out of my comfort zone, learning to speak in front of a lot of people, and revisiting the topics covered in the course. This time, I decided to take on (in my opinion) one of the hardest classes in the semester: Algorithms and Data Structures. It is a subject known for complex logic and optimization problems, but I enjoyed the topics back when I was taking the class, which is how I knew teaching it was a good choice.
 
@@ -39,7 +39,7 @@ The main thing a TA does is, well, teaching. It is written in the name, after al
 
 For me, creating these live coding challenges was the hardest part of the job. Before I could write a problem, I had to deeply understand the concept myself. This forced me to revisit topics I had learned a year prior, often sending me back to LeetCode to sharpen my skills and find inspiration.
 
-<MDImage src={ta2} alt="Teaching Assistant" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>
+<MDImage src={ta2} alt="Live coding session for Algorithms and Data Structures students" width={4096} height={2304} class="max-h-64 rounded-lg mx-auto"/>
 
 ## Making Mistakes
 
