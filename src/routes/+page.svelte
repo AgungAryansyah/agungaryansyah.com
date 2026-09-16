@@ -1,5 +1,6 @@
 <script lang="ts">
-	import agung2 from '$lib/assets/agung2.webp';
+	import agung2_256 from '$lib/assets/agung2-256.webp';
+	import agung2_512 from '$lib/assets/agung2-512.webp';
 	import Seo from '$lib/components/Seo.svelte';
 	import { personSchema, websiteSchema } from '$lib/site';
 </script>
@@ -14,10 +15,14 @@
 <div class="stagger-children leading-relaxed text-body">
 	<h1 class="sr-only">Agung Aryansyah</h1>
 	<img
-		src={agung2}
+		src={agung2_512}
+		srcset={`${agung2_256} 256w, ${agung2_512} 512w`}
+		sizes="128px"
 		alt="Portrait of Agung Aryansyah"
-		width="3376"
-		height="3376"
+		width="512"
+		height="512"
+		fetchpriority="high"
+		decoding="async"
 		class="float-left mr-4 h-32 w-32 rounded-lg"
 	/>
 
