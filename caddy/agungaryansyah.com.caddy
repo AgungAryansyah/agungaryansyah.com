@@ -1,4 +1,8 @@
-agungaryansyah.com, www.agungaryansyah.com {
+www.agungaryansyah.com {
+	redir https://agungaryansyah.com{uri} permanent
+}
+
+agungaryansyah.com {
 	root * /var/www/agungaryansyah.com
 	encode zstd gzip
 	header {
@@ -8,6 +12,13 @@ agungaryansyah.com, www.agungaryansyah.com {
 		X-Frame-Options "DENY"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 	}
+	@trailing-slash path_regexp trailing-slash ^(.+)/$
+	redir @trailing-slash {re.trailing-slash.1} permanent
 	try_files {path} {path}.html {path}/index.html
 	file_server
+	handle_errors {
+		@not-found expression {err.status_code} == 404
+		rewrite @not-found /404.html
+		file_server
+	}
 }
