@@ -16,16 +16,21 @@
 	{#each data.worksByYear as group (group.year)}
 		<section>
 			<h2 class="mb-2 text-lg font-semibold">{group.year}</h2>
-			<div class="space-y-3">
+			<div class="space-y-5">
 				{#each group.works as work (work.slug)}
-					<div class="flex">
-						<span class="w-20 flex-none whitespace-nowrap text-body">{work.displayDate}</span>
-						<a
-							href="/writings/{work.slug}"
-							class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
-						>
-							{work.title}
-						</a>
+					<div class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-2">
+						<time datetime={work.date} class="whitespace-nowrap text-body">{work.displayDate}</time>
+						<div>
+							<h3 class="font-semibold">
+								<a
+									href="/writings/{work.slug}"
+									class="text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
+								>
+									{work.title}
+								</a>
+							</h3>
+							<p class="mt-1 text-sm leading-relaxed text-body">{work.description}</p>
+						</div>
 					</div>
 				{/each}
 			</div>

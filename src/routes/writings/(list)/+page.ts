@@ -3,9 +3,10 @@ export async function load() {
 
 	type Work = {
 		slug: string;
-		title: string;
-		date?: string;
-		displayDate?: string;
+	title: string;
+	date?: string;
+	displayDate?: string;
+	description: string;
 	};
 
 	const works: Work[] = Object.entries(workFiles).map(([path, file]) => {
@@ -17,7 +18,8 @@ export async function load() {
 			slug,
 			title: metadata.title,
 			date: metadata.date,
-			displayDate: metadata.displayDate
+			displayDate: metadata.displayDate,
+			description: metadata.description
 		};
 	});
 
