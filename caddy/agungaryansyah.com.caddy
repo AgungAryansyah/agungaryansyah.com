@@ -12,10 +12,46 @@ agungaryansyah.com {
 		X-Frame-Options "DENY"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 	}
+	@experience-path path /experience /experience/
+	redir @experience-path https://experience.agungaryansyah.com/ permanent
 	@trailing-slash path_regexp trailing-slash ^(.+)/$
 	redir @trailing-slash {re.trailing-slash.1} permanent
 	try_files {path} {path}.html {path}/index.html
 	file_server
+	handle_errors {
+		@not-found expression {err.status_code} == 404
+		rewrite @not-found /404.html
+		file_server
+	}
+}
+
+experience.agungaryansyah.com {
+	root * /var/www/agungaryansyah.com
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	}
+	@experience-path path /experience /experience/
+	redir @experience-path / permanent
+	@trailing-slash path_regexp trailing-slash ^(.+)/$
+	redir @trailing-slash {re.trailing-slash.1} permanent
+	handle / {
+		rewrite * /experience.html
+		file_server
+	}
+	handle /_app/* {
+		file_server
+	}
+	handle /robots.txt {
+		file_server
+	}
+	handle {
+		error 404
+	}
 	handle_errors {
 		@not-found expression {err.status_code} == 404
 		rewrite @not-found /404.html
