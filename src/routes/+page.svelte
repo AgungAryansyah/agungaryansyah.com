@@ -2,7 +2,10 @@
 	import agung2_256 from '$lib/assets/agung2-256.webp';
 	import agung2_512 from '$lib/assets/agung2-512.webp';
 	import Seo from '$lib/components/Seo.svelte';
-	import { personSchema, websiteSchema } from '$lib/site';
+	import { page } from '$app/stores';
+	import { personSchema, routeUrl, websiteSchema } from '$lib/site';
+
+	const experienceHref = $derived(routeUrl('/experience', $page.url.hostname));
 </script>
 
 <Seo
@@ -48,13 +51,13 @@
 		>
 		through lab internships. I also completed an
 		<a
-			href="/experience"
+			href={experienceHref}
 			class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 			>AI/ML Engineer Intern at Komdigi</a
 		>, building a real-time facial emotion recognition system with deep learning. I currently serve
 		as a
 		<a
-			href="/experience"
+			href={experienceHref}
 			class="font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"
 			>Teaching Assistant</a
 		> for Artificial Neural Network and Data Mining courses, alongside earlier teaching work in algorithms,

@@ -1,14 +1,18 @@
 <script lang="ts">
 	import type { Experience } from '$lib/data/experiences/types';
 	import Seo from '$lib/components/Seo.svelte';
+	import { page } from '$app/stores';
+	import { routeUrl, site } from '$lib/site';
 
 	let { data }: { data: { experiences: Experience[] } } = $props();
+
+	const hostname = $derived($page.url.hostname);
 </script>
 
 <Seo
 	title="Experience | Agung Aryansyah"
 	description="AI/ML engineering, backend development, teaching, and research experience of Agung Aryansyah at Universitas Brawijaya and Komdigi."
-	path="/experience"
+	url={`${site.experienceUrl}/`}
 />
 
 <h1 class="sr-only">Experience</h1>
@@ -94,7 +98,7 @@
 						<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
 							{#each exp.links as link (link.url)}
 								<a
-									href={link.url}
+									href={link.url.startsWith('/') ? routeUrl(link.url, hostname) : link.url}
 									target={link.url.startsWith('/') ? undefined : '_blank'}
 									rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
 									class="text-sm font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"

@@ -8,19 +8,21 @@
 		title,
 		description,
 		path,
+		url,
 		type = 'website',
 		publishedTime,
 		structuredData
 	}: {
 		title: string;
 		description: string;
-		path: string;
+		path?: string;
+		url?: string;
 		type?: PageType;
 		publishedTime?: string;
 		structuredData?: Schema;
 	} = $props();
 
-	const canonical = $derived(absoluteUrl(path));
+	const canonical = $derived(url ?? absoluteUrl(path ?? '/'));
 	const image = $derived(absoluteUrl(site.image));
 	const schemaJson = $derived(
 		structuredData ? JSON.stringify(structuredData).replace(/</g, '\\u003c') : undefined

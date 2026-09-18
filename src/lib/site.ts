@@ -2,6 +2,9 @@ import portrait from '$lib/assets/agung1.webp';
 
 export const site = {
 	url: 'https://agungaryansyah.com',
+	experienceUrl: 'https://experience.agungaryansyah.com',
+	devUrl: 'https://dev.agungaryansyah.com',
+	devExperienceUrl: 'https://experience.dev.agungaryansyah.com',
 	name: 'Agung Aryansyah',
 	description:
 		'Personal website of Agung Aryansyah, a Computer Science student and backend and AI engineer from Indonesia.',
@@ -11,6 +14,35 @@ export const site = {
 	imageHeight: 1806,
 	sameAs: ['https://github.com/AgungAryansyah', 'https://linkedin.com/in/agungaryansyah']
 } as const;
+
+const EXPERIENCE_HOSTS = new Set([
+	new URL(site.experienceUrl).hostname,
+	new URL(site.devExperienceUrl).hostname
+]);
+
+const DEV_HOSTS = new Set([new URL(site.devUrl).hostname, new URL(site.devExperienceUrl).hostname]);
+
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+export function isExperienceHost(hostname: string) {
+	return EXPERIENCE_HOSTS.has(hostname);
+}
+
+export function routeUrl(path: string, hostname?: string) {
+	if (hostname && LOCAL_HOSTS.has(hostname)) {
+		return path;
+	}
+
+	const isDev = hostname ? DEV_HOSTS.has(hostname) : false;
+	const mainOrigin = isDev ? site.devUrl : site.url;
+	const experienceOrigin = isDev ? site.devExperienceUrl : site.experienceUrl;
+
+	if (path === '/experience' || path === '/experience/') {
+		return `${experienceOrigin}/`;
+	}
+
+	return new URL(path, mainOrigin).href;
+}
 
 export function absoluteUrl(path: string) {
 	return new URL(path, site.url).href;

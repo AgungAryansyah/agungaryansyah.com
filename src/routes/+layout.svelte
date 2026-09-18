@@ -3,8 +3,15 @@
 	import favicon from '$lib/assets/agung1.webp';
 	import { theme } from '$lib/stores/theme';
 	import { page } from '$app/stores';
+	import { isExperienceHost, routeUrl } from '$lib/site';
 
 	let { children } = $props();
+
+	const hostname = $derived($page.url.hostname);
+	const isExperience = $derived(isExperienceHost(hostname) || $page.url.pathname === '/experience');
+	const isHome = $derived(!isExperience && $page.url.pathname === '/');
+	const isWritings = $derived(!isExperience && $page.url.pathname.startsWith('/writings'));
+	const isConnect = $derived(!isExperience && $page.url.pathname === '/connect');
 
 	$effect(() => {
 		document.body.classList.add('animation-ready');
@@ -21,7 +28,11 @@
 	<div class="fade-stagger mx-auto max-w-3xl space-y-8">
 		<!-- Logo/Name  -->
 		<div class="flex justify-between">
-			<a href="/" class="text-4xl font-bold text-heading" aria-label="Agung home">Agung.</a>
+			<a
+				href={routeUrl('/', hostname)}
+				class="text-4xl font-bold text-heading"
+				aria-label="Agung home">Agung.</a
+			>
 			<button
 				type="button"
 				onclick={toggleTheme}
@@ -58,28 +69,28 @@
 		<!-- Navigation  -->
 		<nav class="justify-left flex gap-6 border-b border-border pb-2 font-semibold text-link">
 			<a
-				href="/"
+				href={routeUrl('/', hostname)}
 				class="hover:underline"
-				class:underline={$page.url.pathname === '/'}
-				aria-current={$page.url.pathname === '/' ? 'page' : undefined}>home</a
+				class:underline={isHome}
+				aria-current={isHome ? 'page' : undefined}>home</a
 			>
 			<a
-				href="/experience"
+				href={routeUrl('/experience', hostname)}
 				class="hover:underline"
-				class:underline={$page.url.pathname === '/experience'}
-				aria-current={$page.url.pathname === '/experience' ? 'page' : undefined}>experience</a
+				class:underline={isExperience}
+				aria-current={isExperience ? 'page' : undefined}>experience</a
 			>
 			<a
-				href="/writings"
+				href={routeUrl('/writings', hostname)}
 				class="hover:underline"
-				class:underline={$page.url.pathname.startsWith('/writings')}
-				aria-current={$page.url.pathname.startsWith('/writings') ? 'page' : undefined}>writings</a
+				class:underline={isWritings}
+				aria-current={isWritings ? 'page' : undefined}>writings</a
 			>
 			<a
-				href="/connect"
+				href={routeUrl('/connect', hostname)}
 				class="hover:underline"
-				class:underline={$page.url.pathname === '/connect'}
-				aria-current={$page.url.pathname === '/connect' ? 'page' : undefined}>connect</a
+				class:underline={isConnect}
+				aria-current={isConnect ? 'page' : undefined}>connect</a
 			>
 		</nav>
 

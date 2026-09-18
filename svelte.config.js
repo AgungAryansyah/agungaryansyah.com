@@ -20,6 +20,12 @@ const config = {
 			assets: 'build',
 			strict: true
 		}),
+		paths: {
+			relative: false
+		},
+		prerender: {
+			entries: ['*']
+		},
 		csp: {
 			mode: 'auto',
 			directives: {
