@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
 const origin = 'https://agungaryansyah.com';
+const experienceOrigin = 'https://experience.agungaryansyah.com';
 
 type Page = {
 	path: string;
@@ -23,7 +25,7 @@ const pages: Page[] = [
 	{
 		path: 'experience.html',
 		title: 'Experience | Agung Aryansyah',
-		canonical: `${origin}/experience`,
+		canonical: `${experienceOrigin}/`,
 		type: 'website'
 	},
 	{
@@ -93,6 +95,13 @@ for (const page of pages) {
 		`Missing robots metadata in ${file}`
 	);
 	assert(html.includes('http-equiv="content-security-policy"'), `Missing CSP in ${file}`);
+	const themeScript = html.match(/<script>([\s\S]*?)<\/script>/);
+	assert(themeScript, `Missing inline theme script in ${file}`);
+	const themeHash = createHash('sha256').update(themeScript[1]).digest('base64');
+	assert(
+		html.includes(`'sha256-${themeHash}'`),
+		`CSP in ${file} does not allow inline theme script hash sha256-${themeHash}`
+	);
 	assert(!html.includes('import type'), `TypeScript leaked into ${file}`);
 
 	if (page.publishedTime) {
@@ -155,3 +164,25 @@ assert(
 const notFound = readFileSync('build/404.html', 'utf8');
 assert(notFound.includes('name="robots" content="noindex"'), '404 page can be indexed');
 assert(!existsSync('build/writings/intern-at-a-labolatory.html'), 'Misspelled route was emitted');
+
+const homeHtml = readFileSync('build/index.html', 'utf8');
+assert(
+	homeHtml.includes(`href="${experienceOrigin}/"`),
+	'Home page does not link to the experience subdomain'
+);
+
+const experienceHtml = readFileSync('build/experience.html', 'utf8');
+assert(
+	experienceHtml.includes(`href="${origin}/"`),
+	'Experience page does not link back to the main origin'
+);
+assert(
+	experienceHtml.includes(`href="${origin}/writings/intern-at-a-laboratory"`),
+	'Experience page does not link to writing on the main origin'
+);
+assert(
+	experienceHtml.includes(
+		`href="${origin}/writings/algorithm-and-data-structures-teaching-assistant"`
+	),
+	'Experience page does not link to teaching reflections on the main origin'
+);
