@@ -11,7 +11,9 @@
 		/>
 		<script>
 			try {
-				document.documentElement.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
+				var match = document.cookie.match(/(?:^|;\s*)theme=(dark|light)(?:;|$)/);
+				var theme = match ? match[1] : localStorage.getItem('theme');
+				document.documentElement.classList.toggle('dark', theme === 'dark');
 			} catch {}
 		</script>
 		%sveltekit.head%
