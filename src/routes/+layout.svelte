@@ -3,6 +3,7 @@
 	import favicon from '$lib/assets/agung1.webp';
 	import { theme } from '$lib/stores/theme';
 	import { page } from '$app/stores';
+	import { onNavigate } from '$app/navigation';
 	import { isExperienceHost, routeUrl } from '$lib/site';
 
 	let { children } = $props();
@@ -15,6 +16,40 @@
 
 	$effect(() => {
 		document.body.classList.add('animation-ready');
+	});
+
+	function sectionIndex(url: URL) {
+		if (isExperienceHost(url.hostname) || url.pathname === '/experience') return 1;
+		if (url.pathname.startsWith('/writings')) return 2;
+		if (url.pathname === '/connect') return 3;
+		return 0;
+	}
+
+	onNavigate((navigation) => {
+		if (
+			!document.startViewTransition ||
+			!navigation.from ||
+			!navigation.to ||
+			matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			return;
+		}
+
+		const from = sectionIndex(navigation.from.url);
+		const to = sectionIndex(navigation.to.url);
+		if (from === to) return;
+
+		const root = document.documentElement;
+		root.dataset.slide = to > from ? 'forward' : 'back';
+		document.body.classList.remove('animation-ready');
+
+		return new Promise((resolve) => {
+			const transition = document.startViewTransition(async () => {
+				resolve();
+				await navigation.complete;
+			});
+			transition.finished.finally(() => delete root.dataset.slide);
+		});
 	});
 
 	function toggleTheme() {
@@ -95,6 +130,8 @@
 		</nav>
 
 		<!-- Page content goes here -->
-		{@render children()}
+		<div class="[view-transition-name:page]">
+			{@render children()}
+		</div>
 	</div>
 </div>
