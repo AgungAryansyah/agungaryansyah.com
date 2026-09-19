@@ -141,6 +141,47 @@ body.animation-ready .stagger-children > *:nth-child(15) {
 	animation-delay: 1s;
 }
 
+:root[data-slide='forward'] {
+	--slide-dir: 1;
+}
+
+:root[data-slide='back'] {
+	--slide-dir: -1;
+}
+
+@keyframes slide-out {
+	to {
+		transform: translateX(calc(var(--slide-dir) * -100vw));
+	}
+}
+
+@keyframes slide-in {
+	from {
+		transform: translateX(calc(var(--slide-dir) * 100vw));
+	}
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+
+::view-transition-old(page),
+::view-transition-new(page) {
+	animation-duration: 0.45s;
+	animation-timing-function: cubic-bezier(0.05, 0.9, 0.1, 1.05);
+	animation-fill-mode: both;
+	mix-blend-mode: normal;
+}
+
+::view-transition-old(page) {
+	animation-name: slide-out;
+}
+
+::view-transition-new(page) {
+	animation-name: slide-in;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
