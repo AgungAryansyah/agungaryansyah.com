@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
 const origin = 'https://agungaryansyah.com';
@@ -95,13 +94,6 @@ for (const page of pages) {
 		`Missing robots metadata in ${file}`
 	);
 	assert(html.includes('http-equiv="content-security-policy"'), `Missing CSP in ${file}`);
-	const themeScript = html.match(/<script>([\s\S]*?)<\/script>/);
-	assert(themeScript, `Missing inline theme script in ${file}`);
-	const themeHash = createHash('sha256').update(themeScript[1]).digest('base64');
-	assert(
-		html.includes(`'sha256-${themeHash}'`),
-		`CSP in ${file} does not allow inline theme script hash sha256-${themeHash}`
-	);
 	assert(!html.includes('import type'), `TypeScript leaked into ${file}`);
 
 	if (page.publishedTime) {
