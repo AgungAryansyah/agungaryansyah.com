@@ -8,6 +8,7 @@ html {
 body {
 	margin: 0;
 	padding: 0;
+	overflow-x: clip;
 	background-color: var(--c-bg);
 	font-family: 'Merriweather', Georgia, ui-serif, serif;
 }
@@ -154,12 +155,14 @@ body.animation-ready .stagger-children > *:nth-child(15) {
 }
 
 ::view-transition-old(root),
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-group(page) {
 	animation: none;
 }
 
 ::view-transition-old(page),
 ::view-transition-new(page) {
+	height: auto;
 	animation-duration: 0.45s;
 	animation-timing-function: cubic-bezier(0.05, 0.9, 0.1, 1.05);
 	animation-fill-mode: both;
@@ -172,6 +175,14 @@ body.animation-ready .stagger-children > *:nth-child(15) {
 
 ::view-transition-new(page) {
 	animation-name: slide-in;
+}
+
+:root[data-slide-out] .page-content {
+	animation: slide-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+:root[data-slide-in] .page-content {
+	animation: slide-in 0.45s cubic-bezier(0.05, 0.9, 0.1, 1.05) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
