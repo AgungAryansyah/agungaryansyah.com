@@ -3,7 +3,7 @@
 	import favicon from '$lib/assets/agung1.webp';
 	import { page } from '$app/stores';
 	import { onNavigate } from '$app/navigation';
-	import { isExperienceHost, routeUrl } from '$lib/site';
+	import { cookieDomain, isExperienceHost, isSiteHost, routeUrl } from '$lib/site';
 
 	let { children } = $props();
 
@@ -13,15 +13,102 @@
 	const isWritings = $derived(!isExperience && $page.url.pathname.startsWith('/writings'));
 	const isConnect = $derived(!isExperience && $page.url.pathname === '/connect');
 
+	let exiting = false;
+
+	function clearSlideState() {
+		exiting = false;
+		const root = document.documentElement;
+		delete root.dataset.slide;
+		delete root.dataset.slideIn;
+		delete root.dataset.slideOut;
+	}
+
+	function handlePageShow(event: PageTransitionEvent) {
+		if (event.persisted) {
+			clearSlideState();
+		}
+	}
+
+	function handleSlideInEnd(event: AnimationEvent) {
+		if (event.animationName === 'slide-in') {
+			clearSlideState();
+		}
+	}
+
+	function writeSlideCookie(direction: 'forward' | 'back') {
+		try {
+			const domain = cookieDomain(window.location.hostname);
+			const parts = [`nav_slide=${direction}`, 'path=/', 'max-age=10', 'SameSite=Lax'];
+			if (domain) parts.push(`domain=${domain}`);
+			if (window.location.protocol === 'https:') parts.push('Secure');
+			document.cookie = parts.join('; ');
+		} catch {
+			return;
+		}
+	}
+
 	$effect(() => {
+		const root = document.documentElement;
+		if ('slideIn' in root.dataset) {
+			const timeout = window.setTimeout(clearSlideState, 500);
+			return () => window.clearTimeout(timeout);
+		}
 		document.body.classList.add('animation-ready');
 	});
 
-	function sectionIndex(url: URL) {
+	function sectionIndex(url: Pick<URL, 'hostname' | 'pathname'>) {
 		if (isExperienceHost(url.hostname) || url.pathname === '/experience') return 1;
 		if (url.pathname.startsWith('/writings')) return 2;
 		if (url.pathname === '/connect') return 3;
 		return 0;
+	}
+
+	function handleCrossOriginClick(event: MouseEvent) {
+		if (
+			event.defaultPrevented ||
+			event.button !== 0 ||
+			event.metaKey ||
+			event.ctrlKey ||
+			event.shiftKey ||
+			event.altKey ||
+			matchMedia('(prefers-reduced-motion: reduce)').matches
+		) {
+			return;
+		}
+
+		const anchor = (event.target as Element | null)?.closest('a[href]');
+		if (!(anchor instanceof HTMLAnchorElement)) return;
+		if ((anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+
+		let targetUrl: URL;
+		try {
+			targetUrl = new URL(anchor.href, window.location.href);
+		} catch {
+			return;
+		}
+
+		if (targetUrl.origin === window.location.origin || !isSiteHost(targetUrl.hostname)) return;
+
+		const from = sectionIndex(window.location);
+		const to = sectionIndex(targetUrl);
+		if (from === to) return;
+
+		event.preventDefault();
+		if (exiting) return;
+		exiting = true;
+
+		const direction = to > from ? 'forward' : 'back';
+		writeSlideCookie(direction);
+
+		const root = document.documentElement;
+		document.body.classList.remove('animation-ready');
+		delete root.dataset.slideIn;
+		root.dataset.slide = direction;
+		root.dataset.slideOut = '';
+
+		window.setTimeout(() => {
+			window.location.href = targetUrl.href;
+		}, 180);
 	}
 
 	onNavigate((navigation) => {
@@ -39,6 +126,8 @@
 		if (from === to) return;
 
 		const root = document.documentElement;
+		delete root.dataset.slideIn;
+		delete root.dataset.slideOut;
 		root.dataset.slide = to > from ? 'forward' : 'back';
 		document.body.classList.remove('animation-ready');
 
@@ -51,6 +140,8 @@
 		});
 	});
 </script>
+
+<svelte:window onclick={handleCrossOriginClick} onpageshow={handlePageShow} />
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
@@ -94,7 +185,7 @@
 		</nav>
 
 		<!-- Page content goes here -->
-		<div class="[view-transition-name:page]">
+		<div class="page-content [view-transition-name:page]" onanimationend={handleSlideInEnd}>
 			{@render children()}
 		</div>
 	</div>
