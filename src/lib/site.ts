@@ -24,8 +24,29 @@ const DEV_HOSTS = new Set([new URL(site.devUrl).hostname, new URL(site.devExperi
 
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
+const SITE_HOSTS = new Set([
+	new URL(site.url).hostname,
+	new URL(site.experienceUrl).hostname,
+	new URL(site.devUrl).hostname,
+	new URL(site.devExperienceUrl).hostname
+]);
+
 export function isExperienceHost(hostname: string) {
 	return EXPERIENCE_HOSTS.has(hostname);
+}
+
+export function isSiteHost(hostname: string) {
+	return SITE_HOSTS.has(hostname) || LOCAL_HOSTS.has(hostname);
+}
+
+export function cookieDomain(hostname: string) {
+	if (hostname === 'dev.agungaryansyah.com' || hostname.endsWith('.dev.agungaryansyah.com')) {
+		return '.dev.agungaryansyah.com';
+	}
+	if (hostname === 'agungaryansyah.com' || hostname.endsWith('.agungaryansyah.com')) {
+		return '.agungaryansyah.com';
+	}
+	return '';
 }
 
 export function routeUrl(path: string, hostname?: string) {
