@@ -9,6 +9,24 @@
 			href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap"
 			rel="stylesheet"
 		/>
+		<script>
+			try {
+				var match = document.cookie.match(/(?:^|;\s*)nav_slide=(forward|back)(?:;|$)/);
+				if (match) {
+					if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+						document.documentElement.dataset.slide = match[1];
+						document.documentElement.dataset.slideIn = '';
+					}
+					var host = location.hostname;
+					var domain = host.endsWith('dev.agungaryansyah.com')
+						? '; domain=.dev.agungaryansyah.com'
+						: host.endsWith('agungaryansyah.com')
+							? '; domain=.agungaryansyah.com'
+							: '';
+					document.cookie = 'nav_slide=; path=/; max-age=0' + domain;
+				}
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

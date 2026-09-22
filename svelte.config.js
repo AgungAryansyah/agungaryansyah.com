@@ -30,7 +30,7 @@ const config = {
 			mode: 'auto',
 			directives: {
 				'default-src': ['self'],
-				'script-src': ['self'],
+				'script-src': ['self', 'sha256-TkoTiUIVADMYwo3faMtKgr+l5Ey70kmisYhOseNfNKY='],
 				'style-src': ['self', 'https://fonts.googleapis.com'],
 				'font-src': ['self', 'https://fonts.gstatic.com'],
 				'img-src': ['self'],
