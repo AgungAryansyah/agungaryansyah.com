@@ -10,8 +10,6 @@ images:
     width: 3024
     height: 4032
 links:
-  - text: Read the internship write-up
-    url: /writings/intern-at-a-laboratory
   - text: project repo
     url: https://github.com/AgungAryansyah/project-intern-kc
   - text: task repo
