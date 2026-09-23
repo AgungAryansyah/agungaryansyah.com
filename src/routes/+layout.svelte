@@ -13,7 +13,6 @@
 		isExperienceHost(hostname) || currentUrl.pathname === '/experience'
 	);
 	const isHome = $derived(!isExperience && currentUrl.pathname === '/');
-	const isWritings = $derived(!isExperience && currentUrl.pathname.startsWith('/writings'));
 	const isConnect = $derived(!isExperience && currentUrl.pathname === '/connect');
 
 	let exiting = false;
@@ -61,8 +60,7 @@
 
 	function sectionIndex(url: Pick<URL, 'hostname' | 'pathname'>) {
 		if (isExperienceHost(url.hostname) || url.pathname === '/experience') return 1;
-		if (url.pathname.startsWith('/writings')) return 2;
-		if (url.pathname === '/connect') return 3;
+		if (url.pathname === '/connect') return 2;
 		return 0;
 	}
 
@@ -177,12 +175,6 @@
 				class="hover:underline"
 				class:underline={isExperience}
 				aria-current={isExperience ? 'page' : undefined}>experience</a
-			>
-			<a
-				href={routeUrl('/writings', currentUrl)}
-				class="hover:underline"
-				class:underline={isWritings}
-				aria-current={isWritings ? 'page' : undefined}>writings</a
 			>
 			<a
 				href={routeUrl('/connect', currentUrl)}
