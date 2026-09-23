@@ -101,7 +101,12 @@
 		exiting = true;
 
 		const direction = to > from ? 'forward' : 'back';
-		writeSlideCookie(direction);
+		const nextUrl = new URL(targetUrl.href);
+		if (cookieDomain(window.location.hostname)) {
+			writeSlideCookie(direction);
+		} else {
+			nextUrl.searchParams.set('nav_slide', direction);
+		}
 
 		const root = document.documentElement;
 		document.body.classList.remove('animation-ready');
@@ -110,7 +115,7 @@
 		root.dataset.slideOut = '';
 
 		window.setTimeout(() => {
-			window.location.href = targetUrl.href;
+			window.location.href = nextUrl.href;
 		}, 180);
 	}
 

@@ -12,11 +12,8 @@
 		<script>
 			try {
 				var match = document.cookie.match(/(?:^|;\s*)nav_slide=(forward|back)(?:;|$)/);
+				var slide = match ? match[1] : null;
 				if (match) {
-					if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-						document.documentElement.dataset.slide = match[1];
-						document.documentElement.dataset.slideIn = '';
-					}
 					var host = location.hostname;
 					var domain = host.endsWith('dev.agungaryansyah.com')
 						? '; domain=.dev.agungaryansyah.com'
@@ -24,6 +21,23 @@
 							? '; domain=.agungaryansyah.com'
 							: '';
 					document.cookie = 'nav_slide=; path=/; max-age=0' + domain;
+				} else if (location.search) {
+					var params = new URLSearchParams(location.search);
+					var param = params.get('nav_slide');
+					if (param === 'forward' || param === 'back') {
+						slide = param;
+						params.delete('nav_slide');
+						var query = params.toString();
+						history.replaceState(
+							null,
+							'',
+							location.pathname + (query ? '?' + query : '') + location.hash
+						);
+					}
+				}
+				if (slide && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+					document.documentElement.dataset.slide = slide;
+					document.documentElement.dataset.slideIn = '';
 				}
 			} catch {}
 		</script>
