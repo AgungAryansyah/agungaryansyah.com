@@ -17,18 +17,22 @@ export const site = {
 
 const EXPERIENCE_HOSTS = new Set([
 	new URL(site.experienceUrl).hostname,
-	new URL(site.devExperienceUrl).hostname
+	new URL(site.devExperienceUrl).hostname,
+	'experience.localhost'
 ]);
 
 const DEV_HOSTS = new Set([new URL(site.devUrl).hostname, new URL(site.devExperienceUrl).hostname]);
 
-const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+const LOCAL_SUBDOMAIN_HOSTS = new Set(['localhost', 'experience.localhost']);
+const LOCAL_IP_HOSTS = new Set(['127.0.0.1', '[::1]']);
 
 const SITE_HOSTS = new Set([
 	new URL(site.url).hostname,
 	new URL(site.experienceUrl).hostname,
 	new URL(site.devUrl).hostname,
-	new URL(site.devExperienceUrl).hostname
+	new URL(site.devExperienceUrl).hostname,
+	'localhost',
+	'experience.localhost'
 ]);
 
 export function isExperienceHost(hostname: string) {
@@ -36,7 +40,7 @@ export function isExperienceHost(hostname: string) {
 }
 
 export function isSiteHost(hostname: string) {
-	return SITE_HOSTS.has(hostname) || LOCAL_HOSTS.has(hostname);
+	return SITE_HOSTS.has(hostname) || LOCAL_IP_HOSTS.has(hostname);
 }
 
 export function cookieDomain(hostname: string) {
@@ -49,14 +53,25 @@ export function cookieDomain(hostname: string) {
 	return '';
 }
 
-export function routeUrl(path: string, hostname?: string) {
-	if (hostname && LOCAL_HOSTS.has(hostname)) {
+export function routeUrl(path: string, currentUrl?: Pick<URL, 'protocol' | 'hostname' | 'port'>) {
+	const hostname = currentUrl?.hostname;
+
+	if (hostname && LOCAL_IP_HOSTS.has(hostname)) {
 		return path;
 	}
 
-	const isDev = hostname ? DEV_HOSTS.has(hostname) : false;
-	const mainOrigin = isDev ? site.devUrl : site.url;
-	const experienceOrigin = isDev ? site.devExperienceUrl : site.experienceUrl;
+	let mainOrigin: string = site.url;
+	let experienceOrigin: string = site.experienceUrl;
+
+	if (hostname && LOCAL_SUBDOMAIN_HOSTS.has(hostname)) {
+		const protocol = currentUrl?.protocol || 'http:';
+		const port = currentUrl?.port ? `:${currentUrl.port}` : '';
+		mainOrigin = `${protocol}//localhost${port}`;
+		experienceOrigin = `${protocol}//experience.localhost${port}`;
+	} else if (hostname && DEV_HOSTS.has(hostname)) {
+		mainOrigin = site.devUrl;
+		experienceOrigin = site.devExperienceUrl;
+	}
 
 	if (path === '/experience' || path === '/experience/') {
 		return `${experienceOrigin}/`;

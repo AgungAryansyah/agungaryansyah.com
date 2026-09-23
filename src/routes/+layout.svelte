@@ -7,11 +7,14 @@
 
 	let { children } = $props();
 
-	const hostname = $derived($page.url.hostname);
-	const isExperience = $derived(isExperienceHost(hostname) || $page.url.pathname === '/experience');
-	const isHome = $derived(!isExperience && $page.url.pathname === '/');
-	const isWritings = $derived(!isExperience && $page.url.pathname.startsWith('/writings'));
-	const isConnect = $derived(!isExperience && $page.url.pathname === '/connect');
+	const currentUrl = $derived($page.url);
+	const hostname = $derived(currentUrl.hostname);
+	const isExperience = $derived(
+		isExperienceHost(hostname) || currentUrl.pathname === '/experience'
+	);
+	const isHome = $derived(!isExperience && currentUrl.pathname === '/');
+	const isWritings = $derived(!isExperience && currentUrl.pathname.startsWith('/writings'));
+	const isConnect = $derived(!isExperience && currentUrl.pathname === '/connect');
 
 	let exiting = false;
 
@@ -150,7 +153,7 @@
 		<!-- Logo/Name  -->
 		<div class="flex justify-between">
 			<a
-				href={routeUrl('/', hostname)}
+				href={routeUrl('/', currentUrl)}
 				class="text-4xl font-bold text-heading"
 				aria-label="Agung home">Agung.</a
 			>
@@ -159,25 +162,25 @@
 		<!-- Navigation  -->
 		<nav class="justify-left flex gap-6 border-b border-border pb-2 font-semibold text-link">
 			<a
-				href={routeUrl('/', hostname)}
+				href={routeUrl('/', currentUrl)}
 				class="hover:underline"
 				class:underline={isHome}
 				aria-current={isHome ? 'page' : undefined}>home</a
 			>
 			<a
-				href={routeUrl('/experience', hostname)}
+				href={routeUrl('/experience', currentUrl)}
 				class="hover:underline"
 				class:underline={isExperience}
 				aria-current={isExperience ? 'page' : undefined}>experience</a
 			>
 			<a
-				href={routeUrl('/writings', hostname)}
+				href={routeUrl('/writings', currentUrl)}
 				class="hover:underline"
 				class:underline={isWritings}
 				aria-current={isWritings ? 'page' : undefined}>writings</a
 			>
 			<a
-				href={routeUrl('/connect', hostname)}
+				href={routeUrl('/connect', currentUrl)}
 				class="hover:underline"
 				class:underline={isConnect}
 				aria-current={isConnect ? 'page' : undefined}>connect</a

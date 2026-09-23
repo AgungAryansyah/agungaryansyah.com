@@ -6,7 +6,7 @@
 
 	let { data }: { data: { experiences: Experience[] } } = $props();
 
-	const hostname = $derived($page.url.hostname);
+	const currentUrl = $derived($page.url);
 </script>
 
 <Seo
@@ -98,7 +98,7 @@
 						<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">
 							{#each exp.links as link (link.url)}
 								<a
-									href={link.url.startsWith('/') ? routeUrl(link.url, hostname) : link.url}
+									href={link.url.startsWith('/') ? routeUrl(link.url, currentUrl) : link.url}
 									target={link.url.startsWith('/') ? undefined : '_blank'}
 									rel={link.url.startsWith('/') ? undefined : 'noopener noreferrer'}
 									class="text-sm font-semibold text-link underline decoration-accent decoration-1 underline-offset-2 hover:decoration-link"

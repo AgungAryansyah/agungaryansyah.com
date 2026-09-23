@@ -5,7 +5,7 @@
 	import { page } from '$app/stores';
 	import { personSchema, routeUrl, websiteSchema } from '$lib/site';
 
-	const experienceHref = $derived(routeUrl('/experience', $page.url.hostname));
+	const experienceHref = $derived(routeUrl('/experience', $page.url));
 </script>
 
 <Seo
