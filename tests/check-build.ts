@@ -29,32 +29,10 @@ const pages: Page[] = [
 		type: 'website'
 	},
 	{
-		path: 'writings.html',
-		title: 'Writings | Agung Aryansyah',
-		canonical: `${origin}/writings`,
-		type: 'website'
-	},
-	{
 		path: 'connect.html',
 		title: 'Connect | Agung Aryansyah',
 		canonical: `${origin}/connect`,
 		type: 'website'
-	},
-	{
-		path: 'writings/algorithm-and-data-structures-teaching-assistant.html',
-		title: 'Teaching Algorithms &amp; Data Structures at Universitas Brawijaya | Agung Aryansyah',
-		canonical: `${origin}/writings/algorithm-and-data-structures-teaching-assistant`,
-		type: 'article',
-		publishedTime: '2025-09-01',
-		schemaTypes: ['BlogPosting']
-	},
-	{
-		path: 'writings/intern-at-a-laboratory.html',
-		title: 'Building NLP Systems During an Intelligent Systems Lab Internship | Agung Aryansyah',
-		canonical: `${origin}/writings/intern-at-a-laboratory`,
-		type: 'article',
-		publishedTime: '2025-09-01',
-		schemaTypes: ['BlogPosting']
 	}
 ] as const;
 
@@ -163,7 +141,8 @@ assert(
 
 const notFound = readFileSync('build/404.html', 'utf8');
 assert(notFound.includes('name="robots" content="noindex"'), '404 page can be indexed');
-assert(!existsSync('build/writings/intern-at-a-labolatory.html'), 'Misspelled route was emitted');
+assert(!existsSync('build/writings.html'), 'Removed writings page was emitted');
+assert(!existsSync('build/writings'), 'Removed writings directory was emitted');
 
 const homeHtml = readFileSync('build/index.html', 'utf8');
 assert(
@@ -175,14 +154,4 @@ const experienceHtml = readFileSync('build/experience.html', 'utf8');
 assert(
 	experienceHtml.includes(`href="${origin}/"`),
 	'Experience page does not link back to the main origin'
-);
-assert(
-	experienceHtml.includes(`href="${origin}/writings/intern-at-a-laboratory"`),
-	'Experience page does not link to writing on the main origin'
-);
-assert(
-	experienceHtml.includes(
-		`href="${origin}/writings/algorithm-and-data-structures-teaching-assistant"`
-	),
-	'Experience page does not link to teaching reflections on the main origin'
 );

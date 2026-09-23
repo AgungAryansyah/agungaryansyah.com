@@ -8,18 +8,7 @@ const experienceOrigin = new URL(
 const expectedPages = [
 	[origin, '/', 'Agung Aryansyah | Backend &amp; AI Engineer'],
 	[experienceOrigin, '/', 'Experience | Agung Aryansyah'],
-	[origin, '/writings', 'Writings | Agung Aryansyah'],
-	[origin, '/connect', 'Connect | Agung Aryansyah'],
-	[
-		origin,
-		'/writings/algorithm-and-data-structures-teaching-assistant',
-		'Teaching Algorithms &amp; Data Structures at Universitas Brawijaya | Agung Aryansyah'
-	],
-	[
-		origin,
-		'/writings/intern-at-a-laboratory',
-		'Building NLP Systems During an Intelligent Systems Lab Internship | Agung Aryansyah'
-	]
+	[origin, '/connect', 'Connect | Agung Aryansyah']
 ] as const;
 
 function url(base: URL, path: string) {
@@ -42,9 +31,9 @@ async function assertRedirect(source: string, destination: string) {
 
 assert.equal(origin.protocol, 'https:', 'SITE_URL must use HTTPS');
 assert.equal(experienceOrigin.protocol, 'https:', 'EXPERIENCE_URL must use HTTPS');
-await assertRedirect(`http://${origin.host}/writings`, url(origin, '/writings'));
-await assertRedirect(`https://www.${origin.hostname}/writings`, url(origin, '/writings'));
-await assertRedirect(url(origin, '/writings/'), url(origin, '/writings'));
+await assertRedirect(`http://${origin.host}/connect`, url(origin, '/connect'));
+await assertRedirect(`https://www.${origin.hostname}/connect`, url(origin, '/connect'));
+await assertRedirect(url(origin, '/connect/'), url(origin, '/connect'));
 await assertRedirect(url(origin, '/experience'), url(experienceOrigin, '/'));
 await assertRedirect(url(origin, '/experience/'), url(experienceOrigin, '/'));
 await assertRedirect(url(experienceOrigin, '/experience'), url(experienceOrigin, '/'));
@@ -93,7 +82,10 @@ const missingPage = await missingResponse.text();
 assert.equal(missingResponse.status, 404, 'Unknown route did not return 404');
 assert(missingPage.includes('name="robots" content="noindex"'), '404 page can be indexed');
 
-const missingExperienceResponse = await response(experienceOrigin, '/writings');
+const missingWritingsResponse = await response(origin, '/writings');
+assert.equal(missingWritingsResponse.status, 404, 'Removed writings route did not return 404');
+
+const missingExperienceResponse = await response(experienceOrigin, '/connect');
 const missingExperiencePage = await missingExperienceResponse.text();
 assert.equal(missingExperienceResponse.status, 404, 'Apex route did not return 404 on experience');
 assert(
