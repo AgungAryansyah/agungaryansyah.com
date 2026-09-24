@@ -10,7 +10,7 @@ body {
 	padding: 0;
 	overflow-x: clip;
 	background-color: var(--c-bg);
-	font-family: 'EB Garamond', Georgia, ui-serif, serif;
+	font-family: 'Merriweather', Georgia, ui-serif, serif;
 }
 
 #svelte-announcer {
@@ -34,7 +34,8 @@ body {
 
 @theme {
 	--font-family-sans: ui-sans-serif, system-ui, sans-serif;
-	--font-family-serif: 'EB Garamond', Georgia, ui-serif, serif;
+	--font-family-serif: 'Merriweather', Georgia, ui-serif, serif;
+	--font-display: 'EB Garamond', Georgia, ui-serif, serif;
 	--color-bg: var(--c-bg);
 	--color-body: var(--c-body);
 	--color-heading: var(--c-heading);

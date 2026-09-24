@@ -157,7 +157,7 @@
 		<div class="flex justify-between">
 			<a
 				href={routeUrl('/', currentUrl)}
-				class="text-4xl font-bold text-heading"
+				class="font-display text-4xl font-bold text-heading"
 				aria-label="Agung home">Agung.</a
 			>
 		</div>
