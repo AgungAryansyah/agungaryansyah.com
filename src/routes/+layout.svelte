@@ -14,6 +14,10 @@
 	);
 	const isHome = $derived(!isExperience && currentUrl.pathname === '/');
 	const isConnect = $derived(!isExperience && currentUrl.pathname === '/connect');
+	const oppositeOrigin = $derived.by(() => {
+		const target = routeUrl(isExperience ? '/' : '/experience', currentUrl);
+		return target.startsWith('http') ? new URL(target).origin : '';
+	});
 
 	let exiting = false;
 
@@ -149,7 +153,12 @@
 
 <svelte:window onclick={handleCrossOriginClick} onpageshow={handlePageShow} />
 
-<svelte:head><link rel="icon" href={favicon} /></svelte:head>
+<svelte:head>
+	<link rel="icon" href={favicon} />
+	{#if oppositeOrigin}
+		<link rel="preconnect" href={oppositeOrigin} />
+	{/if}
+</svelte:head>
 
 <div class="min-h-screen bg-bg px-4 py-12">
 	<div class="fade-stagger mx-auto max-w-3xl space-y-8">

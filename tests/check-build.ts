@@ -80,6 +80,10 @@ for (const page of pages) {
 		html.includes(`'sha256-${inlineHash}'`),
 		`CSP in ${file} does not allow inline script hash sha256-${inlineHash}`
 	);
+	assert(
+		!html.includes('fonts.googleapis.com'),
+		`External Google Fonts stylesheet still referenced in ${file}`
+	);
 	assert(!html.includes('import type'), `TypeScript leaked into ${file}`);
 
 	if (page.publishedTime) {
@@ -149,9 +153,23 @@ assert(
 	homeHtml.includes(`href="${experienceOrigin}/"`),
 	'Home page does not link to the experience subdomain'
 );
+assert(
+	homeHtml.includes(`<link rel="preconnect" href="${experienceOrigin}"`),
+	'Home page does not preconnect to the experience subdomain'
+);
+
+const connectHtml = readFileSync('build/connect.html', 'utf8');
+assert(
+	connectHtml.includes(`<link rel="preconnect" href="${experienceOrigin}"`),
+	'Connect page does not preconnect to the experience subdomain'
+);
 
 const experienceHtml = readFileSync('build/experience.html', 'utf8');
 assert(
 	experienceHtml.includes(`href="${origin}/"`),
 	'Experience page does not link back to the main origin'
+);
+assert(
+	experienceHtml.includes(`<link rel="preconnect" href="${origin}"`),
+	'Experience page does not preconnect to the main origin'
 );
