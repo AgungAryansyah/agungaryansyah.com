@@ -55,6 +55,18 @@ for (const [base, path, title] of expectedPages) {
 		html.includes(`<link rel="canonical" href="${canonical}"`),
 		`Incorrect canonical at ${canonical}`
 	);
+
+	if (path === '/') {
+		const stylesheetMatch = html.match(/href="(\/_app\/immutable\/assets\/[^"]+\.css)"/);
+		assert(stylesheetMatch, `Missing immutable stylesheet link at ${canonical}`);
+		const assetResponse = await response(base, stylesheetMatch[1]);
+		assert.equal(assetResponse.status, 200, `Failed to fetch ${stylesheetMatch[1]} on ${base}`);
+		const cacheControl = assetResponse.headers.get('cache-control') ?? '';
+		assert(
+			cacheControl.includes('immutable') && cacheControl.includes('max-age=31536000'),
+			`Missing immutable Cache-Control on ${base}${stylesheetMatch[1]}: ${cacheControl}`
+		);
+	}
 }
 
 const sitemapResponse = await response(origin, '/sitemap.xml');
