@@ -67,5 +67,8 @@ function localSubdomainPlugin(): Plugin {
 }
 
 export default defineConfig({
+	build: {
+		assetsInlineLimit: (filePath) => (filePath.endsWith('.woff2') ? false : undefined)
+	},
 	plugins: [localSubdomainPlugin(), tailwindcss(), sveltekit()]
 });
