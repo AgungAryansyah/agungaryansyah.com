@@ -31,8 +31,8 @@ const config = {
 			directives: {
 				'default-src': ['self'],
 				'script-src': ['self', 'sha256-NOZlIAB+27HLjc+I5pcch/6zgFGz9AbQQ2eNn6rnKzw='],
-				'style-src': ['self', 'https://fonts.googleapis.com'],
-				'font-src': ['self', 'https://fonts.gstatic.com'],
+				'style-src': ['self'],
+				'font-src': ['self'],
 				'img-src': ['self'],
 				'connect-src': ['self'],
 				'object-src': ['none'],

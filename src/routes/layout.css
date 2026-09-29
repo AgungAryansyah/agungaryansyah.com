@@ -1,6 +1,22 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
 
+@font-face {
+	font-family: 'Merriweather';
+	font-style: normal;
+	font-weight: 400 700;
+	font-display: swap;
+	src: url('../lib/assets/fonts/merriweather-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'EB Garamond';
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url('../lib/assets/fonts/eb-garamond-700-title.woff2') format('woff2');
+}
+
 html {
 	scrollbar-gutter: stable;
 }
