@@ -7,8 +7,8 @@ description: Built a spam detector with DistilBERT and a multi-input BioBERT sys
 images:
   - src: is-4
     alt: Presenting the Intelligent Systems Laboratory project
-    width: 3024
-    height: 4032
+    width: 192
+    height: 256
 links:
   - text: project repo
     url: https://github.com/AgungAryansyah/project-intern-kc

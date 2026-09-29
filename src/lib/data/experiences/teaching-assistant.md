@@ -7,10 +7,10 @@ description: Taught weekly lab sessions covering sorting algorithms, trees, grap
 images:
   - src: ta-1
     alt: Teaching in front of class
-    width: 4096
-    height: 2304
+    width: 455
+    height: 256
   - src: ta-2
     alt: Live coding session with students
-    width: 4096
-    height: 2304
+    width: 455
+    height: 256
 ---
