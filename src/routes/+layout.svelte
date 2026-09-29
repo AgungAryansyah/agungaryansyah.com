@@ -52,7 +52,7 @@
 	$effect(() => {
 		const root = document.documentElement;
 		if ('slideIn' in root.dataset) {
-			const timeout = window.setTimeout(clearSlideState, 500);
+			const timeout = window.setTimeout(clearSlideState, 350);
 			return () => window.clearTimeout(timeout);
 		}
 		document.body.classList.add('animation-ready');
@@ -114,7 +114,7 @@
 
 		window.setTimeout(() => {
 			window.location.href = nextUrl.href;
-		}, 180);
+		}, 90);
 	}
 
 	onNavigate((navigation) => {

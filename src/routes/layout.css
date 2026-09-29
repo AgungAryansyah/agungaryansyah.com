@@ -41,11 +41,10 @@ body {
 	white-space: nowrap;
 }
 
-* {
+a {
 	transition:
-		background-color 0.15s,
 		color 0.15s,
-		border-color 0.15s;
+		text-decoration-color 0.15s;
 }
 
 @theme {
@@ -180,7 +179,7 @@ body.animation-ready .stagger-children > *:nth-child(15) {
 ::view-transition-old(page),
 ::view-transition-new(page) {
 	height: auto;
-	animation-duration: 0.45s;
+	animation-duration: 0.28s;
 	animation-timing-function: cubic-bezier(0.05, 0.9, 0.1, 1.05);
 	animation-fill-mode: both;
 	mix-blend-mode: normal;
@@ -194,12 +193,17 @@ body.animation-ready .stagger-children > *:nth-child(15) {
 	animation-name: slide-in;
 }
 
+:root[data-slide-out] .page-content,
+:root[data-slide-in] .page-content {
+	will-change: transform;
+}
+
 :root[data-slide-out] .page-content {
-	animation: slide-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+	animation: slide-out 0.09s cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 :root[data-slide-in] .page-content {
-	animation: slide-in 0.45s cubic-bezier(0.05, 0.9, 0.1, 1.05) both;
+	animation: slide-in 0.28s cubic-bezier(0.05, 0.9, 0.1, 1.05) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
